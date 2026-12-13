@@ -1,1 +1,317 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="大善硝子">
+<meta name="theme-color" content="#152334">
+<title>大善硝子 現場ツール</title>
+<style>
+*{
+  box-sizing:border-box;
+}
+body{
+  margin:0;
+  background:#f0f3f7;
+  color:#152334;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+header{
+  background:#152334;
+  color:white;
+  padding:24px 20px;
+}
+h1{
+  margin:0;
+  font-size:28px;
+  letter-spacing:3px;
+}
+header p{
+  margin:6px 0 0;
+  font-size:12px;
+  color:#b9c7d8;
+}
+main{
+  max-width:600px;
+  margin:auto;
+  padding:14px;
+}
+.heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+.heading h2{
+  font-size:16px;
+  margin:0;
+}
+.app{
+  width:100%;
+  display:flex;
+  align-items:center;
+  background:white;
+  border:1px solid #dce2ea;
+  border-radius:12px;
+  padding:16px 12px;
+  margin-bottom:10px;
+  text-align:left;
+  color:#152334;
+  cursor:pointer;
+}
+.symbol{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  background:#e8eef5;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  margin-right:12px;
+}
+.info{
+  flex:1;
+}
+.name{
+  font-size:17px;
+  font-weight:bold;
+}
+.desc{
+  margin-top:4px;
+  font-size:11px;
+  color:#718096;
+}
+.arrow{
+  font-size:24px;
+  color:#718096;
+}
+.setting{
+  background:white;
+  border:1px solid #ccd4df;
+  border-radius:8px;
+  padding:8px 12px;
+  color:#152334;
+  font-size:13px;
+}
+#settings{
+  background:white;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+label{
+  display:block;
+  font-weight:bold;
+  font-size:14px;
+  margin-top:12px;
+}
+input{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border:1px solid #ccd4df;
+  border-radius:8px;
+  font-size:16px;
+}
+.save{
+  width:100%;
+  padding:14px;
+  margin-top:16px;
+  border:0;
+  border-radius:8px;
+  background:#152334;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+footer{
+  text-align:center;
+  color:#8b95a4;
+  font-size:11px;
+  padding:22px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>大善硝子</h1>
+<p>現場ツール ｜ DAIZEN GLASS</p>
+</header>
+
+<main>
+
+<div class="heading">
+<h2>アプリ一覧</h2>
+<button class="setting" onclick="toggleSettings()">
+⚙ 設定
+</button>
+</div>
+
+<div id="settings" hidden>
+<strong>アプリURL登録</strong>
+<div id="urlInputs"></div>
+<button class="save" onclick="saveUrls()">
+保存する
+</button>
+</div>
+
+<div id="appList"></div>
+
+<footer>
+DAIZEN GLASS TOOLS<br>
+Version 1.0
+</footer>
+
+</main>
+
+<script>
+const apps = [
+  {
+    name:"鏡割付計算",
+    icon:"🪞",
+    desc:"鏡寸法・金物・重量",
+    url:""
+  },
+  {
+    name:"図形寸法計算",
+    icon:"📐",
+    desc:"異形ガラス・角度計算",
+    url:""
+  },
+  {
+    name:"ガラス原寸計算",
+    icon:"📏",
+    desc:"枠内寸・かかり代",
+    url:""
+  },
+  {
+    name:"パーテーション計算",
+    icon:"▥",
+    desc:"ガラス割付・目地",
+    url:""
+  },
+  {
+    name:"現場採寸表",
+    icon:"📋",
+    desc:"寸法記録・メール送信",
+    url:""
+  }
+];
+
+let urls = {};
+
+try{
+  urls = JSON.parse(
+    localStorage.getItem("daizenUrls") || "{}"
+  );
+}catch(e){
+  urls = {};
+}
+
+function render(){
+  const list = document.getElementById("appList");
+  list.innerHTML = "";
+
+  apps.forEach((app,i)=>{
+    const button = document.createElement("button");
+    button.className = "app";
+    button.innerHTML = `
+      <span class="symbol">${app.icon}</span>
+      <span class="info">
+        <div class="name">${app.name}</div>
+        <div class="desc">${app.desc}</div>
+      </span>
+      <span class="arrow">›</span>
+    `;
+    button.onclick = ()=>openApp(i);
+    list.appendChild(button);
+  });
+}
+
+function openApp(i){
+  const url = urls[i] || apps[i].url;
+
+  if(!url){
+    alert("設定からアプリのURLを登録してください。");
+    showSettings();
+    return;
+  }
+
+  window.location.href = url;
+}
+
+function showSettings(){
+  document.getElementById("settings").hidden = false;
+  const area = document.getElementById("urlInputs");
+  area.innerHTML = "";
+
+  apps.forEach((app,i)=>{
+    const label = document.createElement("label");
+    label.textContent = app.name;
+
+    const input = document.createElement("input");
+    input.type = "url";
+    input.id = "url"+i;
+    input.placeholder = "https://...";
+    input.value = urls[i] || app.url;
+    input.autocapitalize = "off";
+    input.spellcheck = false;
+
+    area.appendChild(label);
+    area.appendChild(input);
+  });
+}
+
+function toggleSettings(){
+  const panel = document.getElementById("settings");
+
+  if(panel.hidden){
+    showSettings();
+  }else{
+    panel.hidden = true;
+  }
+}
+
+function saveUrls(){
+  const next = {};
+
+  for(let i=0;i<apps.length;i++){
+    const value = document.getElementById("url"+i).value.trim();
+
+    if(value){
+      try{
+        const parsed = new URL(value);
+        if(parsed.protocol !== "https:"){
+          throw new Error();
+        }
+        next[i] = parsed.href;
+      }catch(e){
+        alert(apps[i].name+"のURLを確認してください。");
+        return;
+      }
+    }
+  }
+
+  try{
+    localStorage.setItem(
+      "daizenUrls",
+      JSON.stringify(next)
+    );
+    urls = next;
+    document.getElementById("settings").hidden = true;
+    alert("保存しました");
+  }catch(e){
+    alert("URLを保存できませんでした。");
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
