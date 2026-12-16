@@ -3,14 +3,12 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
- content="width=device-width, initial-scale=1.0">
-<meta name="apple-mobile-web-app-capable"
- content="yes">
-<meta name="apple-mobile-web-app-title"
- content="大善硝子店">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DAIZEN WORKS">
+<meta name="theme-color" content="#f0f4f8">
 
-<title>大善硝子店</title>
+<title>DAIZEN WORKS</title>
 
 <style>
 *{
@@ -19,89 +17,94 @@
 
 body{
  margin:0;
- padding:0;
- background:linear-gradient(
-  145deg,#ffffff,#e5f2fb
- );
+ background:#f0f4f8;
+ color:#142d44;
+ font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ -webkit-tap-highlight-color:transparent;
  min-height:100vh;
- color:#102a48;
- font-family:-apple-system,
- BlinkMacSystemFont,sans-serif;
 }
 
 main{
  max-width:650px;
  margin:auto;
- padding:16px;
+ padding:18px 16px;
+ padding-bottom:calc(20px + env(safe-area-inset-bottom));
 }
 
 header{
  text-align:center;
- padding:22px 0 26px;
+ padding:30px 0 32px;
 }
 
 .logo{
- font-size:58px;
+ font-size:clamp(30px,9vw,48px);
  font-weight:1000;
  font-style:italic;
- letter-spacing:-3px;
- color:#073566;
- line-height:1;
+ letter-spacing:-1.8px;
+ color:#102e49;
+ line-height:1.1;
+ white-space:nowrap;
+}
+
+.company{
+ font-size:15px;
+ font-weight:700;
+ letter-spacing:2px;
+ color:#315674;
+ margin-top:12px;
+}
+
+.line{
+ width:45px;
+ height:3px;
+ background:#287cb9;
+ border-radius:10px;
+ margin:16px auto 12px;
 }
 
 .subtitle{
- font-size:17px;
+ font-size:10px;
+ letter-spacing:3px;
+ font-weight:600;
+ color:#718096;
+}
+
+.section-title{
+ font-size:12px;
  font-weight:800;
- margin-top:10px;
- letter-spacing:1px;
-}
-
-.headerline{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:10px;
-}
-
-.headerline:before,
-.headerline:after{
- content:"";
- width:24px;
- height:2px;
- background:#2679bc;
+ letter-spacing:1.5px;
+ color:#64748b;
+ margin:10px 2px 12px;
 }
 
 .app{
- width:100%;
  display:flex;
  align-items:center;
- gap:13px;
- padding:12px;
- margin-bottom:12px;
- background:rgba(255,255,255,.96);
- border:1px solid #d4e5f2;
- border-radius:18px;
- box-shadow:0 4px 10px
- rgba(31,82,122,.11);
+ gap:14px;
+ padding:13px;
+ margin-bottom:11px;
+ background:#ffffff;
+ border:1px solid #dce5ed;
+ border-radius:17px;
+ color:inherit;
  text-decoration:none;
- color:#102a48;
- text-align:left;
- cursor:pointer;
- -webkit-tap-highlight-color:transparent;
+ box-shadow:0 3px 10px rgba(16,46,73,.045);
+ transition:transform .12s,background .12s;
 }
 
-.app:active,
-.smallapp:active{
+.app:active{
  transform:scale(.98);
- background:#e8f4ff;
+ background:#eaf3fa;
 }
 
 .app img{
- width:100px;
- height:100px;
- object-fit:contain;
- border-radius:22px;
+ display:block;
+ width:82px;
+ height:82px;
+ object-fit:cover;
+ border-radius:17px;
  flex-shrink:0;
+ background:#e6eff6;
 }
 
 .description{
@@ -109,114 +112,155 @@ header{
  min-width:0;
 }
 
+.english{
+ font-size:9px;
+ color:#64748b;
+ font-weight:700;
+ letter-spacing:1px;
+ margin-bottom:5px;
+}
+
 .appname{
+ font-size:21px;
  font-weight:850;
- font-size:19px;
+ color:#142d44;
  line-height:1.4;
 }
 
 .detail{
- color:#49647c;
- font-size:12px;
- line-height:1.7;
- margin-top:7px;
+ font-size:11px;
+ color:#64748b;
+ margin-top:6px;
+ line-height:1.5;
 }
 
 .arrow{
- color:#0873ca;
- font-size:30px;
- font-weight:400;
- flex-shrink:0;
+ font-size:29px;
+ font-weight:300;
+ color:#6487a3;
+ margin-right:2px;
+}
+
+.management{
+ margin-top:26px;
 }
 
 .grid{
  display:grid;
- grid-template-columns:
- repeat(2,minmax(0,1fr));
- gap:10px;
- margin-top:14px;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:9px;
 }
 
 .smallapp{
+ min-width:0;
  display:flex;
+ flex-direction:column;
  align-items:center;
- gap:9px;
- padding:13px 9px;
- min-height:84px;
- background:white;
- border:1px solid #d4e5f2;
- border-radius:15px;
- box-shadow:0 3px 8px
- rgba(31,82,122,.09);
+ justify-content:center;
+ gap:10px;
+ padding:17px 3px;
+ background:#fff;
+ border:1px solid #dce5ed;
+ border-radius:16px;
  text-decoration:none;
- color:#102a48;
- text-align:left;
- font-family:inherit;
- cursor:pointer;
+ color:#142d44;
+ box-shadow:0 3px 10px rgba(16,46,73,.045);
+ transition:transform .12s;
 }
 
-.smallapp .appname{
- font-size:14px;
-}
-
-.smallapp .detail{
- font-size:10px;
- margin-top:4px;
-}
-
-.smallapp .arrow{
- font-size:22px;
+.smallapp:active{
+ transform:scale(.96);
+ background:#eaf3fa;
 }
 
 .iconbox{
- width:39px;
- height:39px;
- border-radius:10px;
- background:#e1f1fc;
+ width:49px;
+ height:49px;
  display:flex;
  align-items:center;
  justify-content:center;
- flex-shrink:0;
+ border-radius:13px;
 }
 
-svg{
- width:27px;
- height:27px;
+.green{
+ background:#e4f3ef;
+ color:#177c75;
+}
+
+.blue{
+ background:#e5effa;
+ color:#2866a2;
+}
+
+.gold{
+ background:#fbf0db;
+ color:#a26d29;
+}
+
+.iconbox svg{
+ width:28px;
+ height:28px;
  fill:none;
- stroke:#0873ca;
- stroke-width:1.8;
+ stroke:currentColor;
+ stroke-width:1.7;
  stroke-linecap:round;
  stroke-linejoin:round;
 }
 
-footer{
- text-align:center;
- padding:24px 0 10px;
- color:#718ba1;
- font-size:11px;
- letter-spacing:1px;
+.smallname{
+ font-size:clamp(10px,3.2vw,14px);
+ font-weight:800;
+ white-space:nowrap;
 }
 
-@media(max-width:380px){
- .logo{
-  font-size:51px;
+footer{
+ text-align:center;
+ padding:36px 0 10px;
+}
+
+.footer-logo{
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:2px;
+ color:#64748b;
+}
+
+.copyright{
+ font-size:9px;
+ letter-spacing:1.5px;
+ color:#94a3b8;
+ margin-top:8px;
+}
+
+@media(max-width:360px){
+
+ main{
+  padding-left:10px;
+  padding-right:10px;
  }
- .app img{
-  width:85px;
-  height:85px;
- }
- .appname{
-  font-size:17px;
- }
+
  .app{
   gap:10px;
+  padding:10px;
  }
- .smallapp .appname{
-  font-size:12px;
+
+ .app img{
+  width:72px;
+  height:72px;
  }
- .smallapp .detail{
-  font-size:9px;
+
+ .appname{
+  font-size:18px;
  }
+
+ .detail{
+  font-size:10px;
+ }
+
+ .english{
+  font-size:8px;
+ }
+
 }
 </style>
 </head>
@@ -226,127 +270,149 @@ footer{
 
 <header>
 
- <div class="logo">DAIZEN</div>
+ <div class="logo">
+ DAIZEN WORKS
+ </div>
 
- <div class="headerline">
-  <div class="subtitle">
-   大善硝子店 まとめアプリ
-  </div>
+ <div class="company">
+ 有限会社 大善硝子店
+ </div>
+
+ <div class="line"></div>
+
+ <div class="subtitle">
+ FIELD WORK SUPPORT
  </div>
 
 </header>
 
-<!-- 鏡・開口寸法計算 -->
+<!-- 採寸・設計 -->
 
-<a class="app"
+<section>
+
+ <div class="section-title">
+ 01 / 採寸・設計
+ </div>
+
+ <!-- 鏡割付 -->
+
+ <a class="app"
+ href="https://milfoil0712-tech.github.io/mirror-calculator/">
+
+ <img
+ src="https://milfoil0712-tech.github.io/mirror-calculator/E3C7E0CC-85F4-46D3-A13A-DB43D2409CEA.png"
+ alt="鏡割付">
+
+ <div class="description">
+
+  <div class="english">
+  MIRROR LAYOUT
+  </div>
+
+  <div class="appname">
+  鏡割付
+  </div>
+
+  <div class="detail">
+  割付・製作寸法・重量
+  </div>
+
+ </div>
+
+ <div class="arrow">›</div>
+
+ </a>
+
+ <!-- 異形ガラス -->
+
+ <a class="app"
+ href="https://milfoil0712-tech.github.io/glass-shape/">
+
+ <img
+ src="https://milfoil0712-tech.github.io/glass-shape/8248DFC6-5544-45FD-864E-523580C19A0B.png"
+ alt="異形ガラス">
+
+ <div class="description">
+
+  <div class="english">
+  GLASS GEOMETRY
+  </div>
+
+  <div class="appname">
+  異形ガラス
+  </div>
+
+  <div class="detail">
+  図形計算・ガラス手配
+  </div>
+
+ </div>
+
+ <div class="arrow">›</div>
+
+ </a>
+
+ <!-- 開口採寸 -->
+
+ <a class="app"
  href="https://milfoil0712-tech.github.io/mirror-opening/">
 
  <img
  src="https://milfoil0712-tech.github.io/mirror-opening/73C35DA1-CA86-493F-ADB8-77FE01AD4515.png?v=2"
- alt="鏡・開口寸法計算">
+ alt="開口採寸">
 
  <div class="description">
 
+  <div class="english">
+  OPENING MEASURE
+  </div>
+
   <div class="appname">
-   鏡・開口寸法計算
+  開口採寸
   </div>
 
   <div class="detail">
-   鏡や開口部の寸法を<br>
-   簡単に計算
+  開口の曲がり・鏡寸法
   </div>
 
  </div>
 
  <div class="arrow">›</div>
 
-</a>
+ </a>
 
-<!-- 図形寸法計算機 -->
+</section>
 
-<a class="app"
- href="https://milfoil0712-tech.github.io/glass-shape/">
+<!-- 資材管理 -->
 
- <img
- src="https://milfoil0712-tech.github.io/glass-shape/IMG_1146.png"
- alt="図形寸法計算機">
+<section class="management">
 
- <div class="description">
-
-  <div class="appname">
-   図形寸法計算機
-  </div>
-
-  <div class="detail">
-   三角形・台形・異形など<br>
-   図形とガラス手配寸法を計算
-  </div>
-
+ <div class="section-title">
+ 02 / 資材管理
  </div>
 
- <div class="arrow">›</div>
-
-</a>
-
-<!-- 鏡割付計算 -->
-
-<a class="app"
- href="https://milfoil0712-tech.github.io/mirror-calculator/">
-
- <img
- src="https://milfoil0712-tech.github.io/mirror-calculator/30A3B42F-57A0-42CA-A163-194C398CDE36.png"
- alt="鏡割付計算">
-
- <div class="description">
-
-  <div class="appname">
-   鏡割付計算
-  </div>
-
-  <div class="detail">
-   鏡の割付・製作寸法を<br>
-   簡単に計算
-  </div>
-
- </div>
-
- <div class="arrow">›</div>
-
-</a>
-
-<div class="grid">
+ <div class="grid">
 
  <!-- コーキング在庫 -->
 
  <a class="smallapp"
  href="https://milfoil0712-tech.github.io/glass-manager/">
 
-  <div class="iconbox">
+  <div class="iconbox green">
 
    <svg viewBox="0 0 24 24">
-    <path d="M4 17L15 6
-    L19 10L8 21Z"/>
-    <path d="M15 6L19 2L22 5L19 10
-    M4 17L2 19
-    M9 15L13 19
-    M12 12L16 16"/>
+    <path d="M4 17L15 6L19 10L8 21Z"/>
+    <path d="M15 6L19 2L22 5L19 10"/>
+    <path d="M4 17L2 19"/>
+    <path d="M9 15L13 19"/>
+    <path d="M12 12L16 16"/>
    </svg>
 
   </div>
 
-  <div class="description">
-
-   <div class="appname">
-    コーキング在庫
-   </div>
-
-   <div class="detail">
-    在庫本数・色確認
-   </div>
-
+  <div class="smallname">
+  コーキング在庫
   </div>
-
-  <div class="arrow">›</div>
 
  </a>
 
@@ -355,31 +421,19 @@ footer{
  <a class="smallapp"
  href="https://milfoil0712-tech.github.io/glass-manager/">
 
-  <div class="iconbox">
+  <div class="iconbox blue">
 
    <svg viewBox="0 0 24 24">
-    <path d="M6 3H19L14 17H1Z"
-     fill="#d1eaff"/>
-    <path d="M20 7H23L18 21H5L6 18
-    M7 12L13 6
-    M11 13L16 8"/>
+    <path d="M12 2L22 7L12 12L2 7Z"/>
+    <path d="M2 12L12 17L22 12"/>
+    <path d="M2 17L12 22L22 17"/>
    </svg>
 
   </div>
 
-  <div class="description">
-
-   <div class="appname">
-    ガラス在庫
-   </div>
-
-   <div class="detail">
-    ガラスの在庫確認
-   </div>
-
+  <div class="smallname">
+  ガラス在庫
   </div>
-
-  <div class="arrow">›</div>
 
  </a>
 
@@ -388,73 +442,39 @@ footer{
  <a class="smallapp"
  href="https://milfoil0712-tech.github.io/glass-manager/">
 
-  <div class="iconbox">
+  <div class="iconbox gold">
 
    <svg viewBox="0 0 24 24">
-    <path d="M2 3H5L8 16H19L22 7H6"/>
-    <circle cx="9" cy="21" r="1.5"/>
-    <circle cx="18" cy="21" r="1.5"/>
+    <path d="M3 7L12 2L21 7L12 12Z"/>
+    <path d="M3 7V17L12 22"/>
+    <path d="M12 12V22"/>
+    <path d="M21 7V12"/>
+    <path d="M19 15V23"/>
+    <path d="M15 19H23"/>
    </svg>
 
   </div>
 
-  <div class="description">
-
-   <div class="appname">
-    補充依頼
-   </div>
-
-   <div class="detail">
-    資材の発注リスト
-   </div>
-
+  <div class="smallname">
+  補充依頼
   </div>
-
-  <div class="arrow">›</div>
 
  </a>
 
- <!-- 作業日報 -->
+ </div>
 
- <button class="smallapp"
- onclick="alert('作業日報は準備中です')">
-
-  <div class="iconbox">
-
-   <svg viewBox="0 0 24 24">
-    <rect x="4" y="4" width="16"
-     height="18" rx="2"/>
-    <rect x="8" y="2" width="8"
-     height="5" rx="1"
-     fill="#e1f1fc"/>
-    <path d="M7 11L9 13L12 10
-    M14 12H17
-    M7 17L9 19L12 16
-    M14 18H17"/>
-   </svg>
-
-  </div>
-
-  <div class="description">
-
-   <div class="appname">
-    作業日報
-   </div>
-
-   <div class="detail">
-    作業の記録・報告
-   </div>
-
-  </div>
-
-  <div class="arrow">›</div>
-
- </button>
-
-</div>
+</section>
 
 <footer>
- 有限会社 大善硝子店
+
+ <div class="footer-logo">
+ DAIZEN WORKS
+ </div>
+
+ <div class="copyright">
+ © DAIZEN GLASS
+ </div>
+
 </footer>
 
 </main>
