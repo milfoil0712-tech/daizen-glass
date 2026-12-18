@@ -5,165 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DAIZEN WORKS">
-<meta name="theme-color" content="#eef3f7">
+<meta name="theme-color" content="#e9f2f9">
 <link rel="apple-touch-icon" href="26D4A0DC-8932-4121-B41C-3B6D78EA476E.png?v=20261218">
 <link rel="icon" type="image/png" href="26D4A0DC-8932-4121-B41C-3B6D78EA476E.png?v=20261218">
 <title>DAIZEN WORKS</title>
 <style>
 :root{
   color-scheme:light;
-  --navy:#0b2942;
-  --ink:#122d44;
-  --blue:#2d78ad;
-  --muted:#65778a;
-  --surface:#ffffff;
-  --border:#dce5ed;
+  --ink:#102e49;
+  --muted:#4a667e;
 }
 *{box-sizing:border-box}
-html{min-height:100%;background:#eef3f7}
+html{min-height:100%;background:#dce8f3}
 body{
   margin:0;
-  color:var(--ink);
-  background:linear-gradient(160deg,#f8fafc 0%,#edf2f6 58%,#e5edf5 100%);
   min-height:100vh;
   min-height:100svh;
+  color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;
+  background:
+    radial-gradient(ellipse at 6% 5%,#ffffff 0%,#ffffff00 48%),
+    radial-gradient(ellipse at 100% 74%,#a2c3dc80 0%,#a2c3dc00 54%),
+    linear-gradient(152deg,#e9f2f9 0%,#d9e6f1 56%,#b9cfe2 100%);
   -webkit-tap-highlight-color:transparent;
 }
 main{
-  width:min(100%,520px);
+  max-width:520px;
+  min-height:100vh;
+  min-height:100svh;
   margin:auto;
-  padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  padding:calc(40px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom));
 }
 header{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  padding:24px 20px 22px;
-  margin-bottom:18px;
-  border-radius:22px;
-  color:#fff;
-  background:linear-gradient(128deg,#0b2339 0%,#123c58 65%,#1a5175 100%);
-  box-shadow:0 8px 22px #102e4924;
-}
-header::before{
-  content:"";
-  position:absolute;
-  inset:-50% -8% -60% 65%;
-  z-index:-1;
-  transform:skewX(-24deg);
-  background:linear-gradient(90deg,transparent,#ffffff14 42%,#ffffff05 43%,transparent);
+  text-align:center;
+  padding:0 0 32px;
 }
 .logo{
+  color:var(--ink);
   margin:0;
-  font-size:clamp(25px,7.9vw,40px);
-  font-weight:900;
+  font-size:clamp(26px,8.6vw,43px);
+  font-weight:950;
   font-style:italic;
-  letter-spacing:-.065em;
-  line-height:1.14;
+  letter-spacing:-.067em;
+  line-height:1.1;
   white-space:nowrap;
 }
 .company{
-  color:#d9e7f1;
-  letter-spacing:.09em;
+  color:var(--muted);
   font-size:12px;
-  font-weight:650;
-  margin:7px 0 0;
+  font-weight:700;
+  letter-spacing:.1em;
+  margin:9px 0 0;
 }
 .app-grid{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  column-gap:12px;
+  row-gap:27px;
+  align-items:start;
 }
 .app{
+  grid-column:span 2;
+  min-width:0;
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
-  min-width:0;
-  padding:10px;
-  gap:9px;
-  border-radius:19px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  box-shadow:0 5px 14px #17354e0b,0 1px 2px #17354e05;
-  color:var(--ink);
+  align-items:center;
+  gap:10px;
+  text-align:center;
   text-decoration:none;
+  color:var(--ink);
   touch-action:manipulation;
-  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+  border-radius:20px;
 }
+.app:nth-child(4){grid-column:2/span 2}
+.app:nth-child(5){grid-column:4/span 2}
 .app-image{
   display:block;
-  width:100%;
-  max-width:150px;
+  width:min(100%,108px);
   height:auto;
   aspect-ratio:1;
-  align-self:center;
+  border-radius:23%;
   object-fit:contain;
-  border-radius:12px;
-  background:#eaf0f5;
+  background:#e7eff6;
+  box-shadow:0 8px 19px #17354e2c,0 1px 3px #17354e21;
+  transition:transform .14s ease,box-shadow .14s ease;
 }
 .app-label{
-  flex:1;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:4px;
-  min-height:27px;
-  font-weight:850;
-  font-size:clamp(13px,4.1vw,18px);
+  min-height:30px;
+  width:100%;
+  font-size:clamp(11px,3.55vw,15px);
+  line-height:1.3;
+  font-weight:800;
   letter-spacing:-.045em;
-  line-height:1.2;
   overflow-wrap:anywhere;
 }
-.app-label::after{
-  content:"";
-  width:7px;
-  height:7px;
-  margin-right:3px;
-  flex-shrink:0;
-  border:solid var(--blue);
-  border-width:2px 2px 0 0;
-  transform:rotate(45deg);
-}
-.app-wide{
-  grid-column:1/-1;
-  flex-direction:row;
-  align-items:center;
-  gap:15px;
-  padding:10px 16px 10px 10px;
-}
-.app-wide .app-image{
-  width:clamp(80px,24vw,108px);
-  max-width:none;
-  flex:0 0 auto;
-}
-.app-wide .app-label{
-  width:auto;
-  font-size:clamp(18px,5vw,23px);
-  letter-spacing:-.035em;
-}
-.app-wide .app-label::after{width:9px;height:9px}
-.app:active{transform:scale(.975);border-color:#9fb9cc;box-shadow:none}
-.app:focus-visible{outline:3px solid #2378b9;outline-offset:3px}
-@media(hover:hover){.app:hover{transform:translateY(-2px);border-color:#92b7d1;box-shadow:0 8px 24px #17354e15}}
+.app:active .app-image{transform:scale(.93);box-shadow:0 2px 6px #17354e28}
+.app:focus-visible{outline:3px solid #226b9d;outline-offset:5px}
+@media(hover:hover){.app:hover .app-image{transform:translateY(-3px);box-shadow:0 12px 21px #17354e35}}
 footer{
-  padding:20px 0 2px;
+  margin-top:auto;
+  padding-top:40px;
   text-align:center;
   font-size:10px;
-  font-weight:650;
-  letter-spacing:.13em;
   color:var(--muted);
+  font-weight:700;
+  letter-spacing:.13em;
 }
 @media(max-width:350px){
-  main{padding-left:12px;padding-right:12px}
-  header{border-radius:18px;padding:20px 16px;margin-bottom:14px}
-  .app-grid{gap:10px}
-  .app{padding:8px;gap:6px;border-radius:16px}
-  .app-label{font-size:13px}
-  .app-wide{gap:10px;padding-right:12px}
-  footer{padding-top:16px}
+  main{padding-left:15px;padding-right:15px;padding-top:calc(28px + env(safe-area-inset-top))}
+  header{padding-bottom:28px}
+  .app-grid{column-gap:7px;row-gap:22px}
+  .app{gap:8px}
+  .app-label{font-size:11px}
 }
-@media(prefers-reduced-motion:reduce){.app{transition:none}}
+@media(prefers-reduced-motion:reduce){.app-image{transition:none}}
 </style>
 </head>
 <body>
@@ -189,7 +146,7 @@ footer{
       <img class="app-image" src="https://milfoil0712-tech.github.io/partition-glass/IMG_1297.png?v=20261218-3" alt="" width="1254" height="1254">
       <div class="app-label">パーテーション</div>
     </a>
-    <a class="app app-wide" href="https://milfoil0712-tech.github.io/smoke-wall/" aria-label="タレ壁割付を開く">
+    <a class="app" href="https://milfoil0712-tech.github.io/smoke-wall/" aria-label="タレ壁割付を開く">
       <img class="app-image" src="https://milfoil0712-tech.github.io/smoke-wall/9BBCAA32-7EF5-40B3-A6AB-622763607602.png?v=20261218" alt="" width="1254" height="1254">
       <div class="app-label">タレ壁割付</div>
     </a>
@@ -198,4 +155,5 @@ footer{
 </main>
 </body>
 </html>
+
 
