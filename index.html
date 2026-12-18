@@ -5,125 +5,163 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DAIZEN WORKS">
-<meta name="theme-color" content="#f2f5f8">
+<meta name="theme-color" content="#eef3f7">
 <link rel="apple-touch-icon" href="26D4A0DC-8932-4121-B41C-3B6D78EA476E.png?v=20261218">
 <link rel="icon" type="image/png" href="26D4A0DC-8932-4121-B41C-3B6D78EA476E.png?v=20261218">
 <title>DAIZEN WORKS</title>
 <style>
 :root{
-  --navy:#102e49;
-  --ink:#142d44;
-  --muted:#64788a;
-  --surface:#fff;
+  color-scheme:light;
+  --navy:#0b2942;
+  --ink:#122d44;
+  --blue:#2d78ad;
+  --muted:#65778a;
+  --surface:#ffffff;
   --border:#dce5ed;
 }
 *{box-sizing:border-box}
-html{min-height:100%;background:#f2f5f8}
+html{min-height:100%;background:#eef3f7}
 body{
   margin:0;
+  color:var(--ink);
+  background:linear-gradient(160deg,#f8fafc 0%,#edf2f6 58%,#e5edf5 100%);
   min-height:100vh;
   min-height:100svh;
-  background:linear-gradient(155deg,#fff 0%,#f2f5f8 36%,#e9eff5 100%);
-  color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",Meiryo,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;
   -webkit-tap-highlight-color:transparent;
 }
 main{
   width:min(100%,520px);
-  margin:0 auto;
-  padding:calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));
-  min-height:100vh;
-  min-height:100svh;
+  margin:auto;
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));
 }
 header{
-  padding:17px 0 28px;
-  text-align:center;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:24px 20px 22px;
+  margin-bottom:18px;
+  border-radius:22px;
+  color:#fff;
+  background:linear-gradient(128deg,#0b2339 0%,#123c58 65%,#1a5175 100%);
+  box-shadow:0 8px 22px #102e4924;
+}
+header::before{
+  content:"";
+  position:absolute;
+  inset:-50% -8% -60% 65%;
+  z-index:-1;
+  transform:skewX(-24deg);
+  background:linear-gradient(90deg,transparent,#ffffff14 42%,#ffffff05 43%,transparent);
 }
 .logo{
   margin:0;
-  font-size:clamp(28px,8.8vw,45px);
-  font-weight:950;
+  font-size:clamp(25px,7.9vw,40px);
+  font-weight:900;
   font-style:italic;
-  letter-spacing:-1.6px;
-  line-height:1.08;
-  color:var(--navy);
+  letter-spacing:-.065em;
+  line-height:1.14;
   white-space:nowrap;
 }
 .company{
-  font-size:13px;
+  color:#d9e7f1;
+  letter-spacing:.09em;
+  font-size:12px;
   font-weight:650;
-  letter-spacing:1.7px;
-  color:#4a6076;
-  margin:10px 0 0;
-}
-.accent{
-  width:34px;
-  height:3px;
-  border-radius:10px;
-  margin:15px auto 0;
-  background:#3281ba;
+  margin:7px 0 0;
 }
 .app-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-  margin:0;
+  gap:12px;
 }
 .app{
-  min-width:0;
   display:flex;
   flex-direction:column;
-  gap:0;
-  padding:7px;
+  justify-content:space-between;
+  min-width:0;
+  padding:10px;
+  gap:9px;
+  border-radius:19px;
   background:var(--surface);
   border:1px solid var(--border);
-  border-radius:21px;
-  box-shadow:0 6px 18px #19395b0d,0 1px 3px #19395b05;
+  box-shadow:0 5px 14px #17354e0b,0 1px 2px #17354e05;
   color:var(--ink);
   text-decoration:none;
   touch-action:manipulation;
-  transition:transform .15s ease,box-shadow .15s ease;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
 }
-.app:active{transform:scale(.965);box-shadow:0 1px 5px #19395b1a}
-.app:focus-visible{outline:3px solid #2476ba;outline-offset:4px}
 .app-image{
   display:block;
   width:100%;
+  max-width:150px;
   height:auto;
-  aspect-ratio:1/1;
+  aspect-ratio:1;
+  align-self:center;
   object-fit:contain;
-  background:#e6edf5;
-  border-radius:14px;
+  border-radius:12px;
+  background:#eaf0f5;
 }
 .app-label{
-  width:100%;
-  min-height:48px;
+  flex:1;
   display:flex;
-  justify-content:center;
   align-items:center;
-  padding:8px 1px 4px;
-  font-size:clamp(15px,4.4vw,21px);
+  justify-content:space-between;
+  gap:4px;
+  min-height:27px;
   font-weight:850;
-  letter-spacing:-.04em;
+  font-size:clamp(13px,4.1vw,18px);
+  letter-spacing:-.045em;
   line-height:1.2;
-  text-align:center;
-  white-space:nowrap;
+  overflow-wrap:anywhere;
 }
+.app-label::after{
+  content:"";
+  width:7px;
+  height:7px;
+  margin-right:3px;
+  flex-shrink:0;
+  border:solid var(--blue);
+  border-width:2px 2px 0 0;
+  transform:rotate(45deg);
+}
+.app-wide{
+  grid-column:1/-1;
+  flex-direction:row;
+  align-items:center;
+  gap:15px;
+  padding:10px 16px 10px 10px;
+}
+.app-wide .app-image{
+  width:clamp(80px,24vw,108px);
+  max-width:none;
+  flex:0 0 auto;
+}
+.app-wide .app-label{
+  width:auto;
+  font-size:clamp(18px,5vw,23px);
+  letter-spacing:-.035em;
+}
+.app-wide .app-label::after{width:9px;height:9px}
+.app:active{transform:scale(.975);border-color:#9fb9cc;box-shadow:none}
+.app:focus-visible{outline:3px solid #2378b9;outline-offset:3px}
+@media(hover:hover){.app:hover{transform:translateY(-2px);border-color:#92b7d1;box-shadow:0 8px 24px #17354e15}}
 footer{
-  margin-top:26px;
+  padding:20px 0 2px;
   text-align:center;
-  color:var(--muted);
   font-size:10px;
-  font-weight:600;
-  letter-spacing:1.5px;
+  font-weight:650;
+  letter-spacing:.13em;
+  color:var(--muted);
 }
-@media(max-width:359px){
+@media(max-width:350px){
   main{padding-left:12px;padding-right:12px}
+  header{border-radius:18px;padding:20px 16px;margin-bottom:14px}
   .app-grid{gap:10px}
-  .app{padding:6px;border-radius:18px}
-  .app-image{border-radius:12px}
-  .app-label{font-size:15px;min-height:43px}
-  header{padding-bottom:22px}
+  .app{padding:8px;gap:6px;border-radius:16px}
+  .app-label{font-size:13px}
+  .app-wide{gap:10px;padding-right:12px}
+  footer{padding-top:16px}
 }
 @media(prefers-reduced-motion:reduce){.app{transition:none}}
 </style>
@@ -133,7 +171,6 @@ footer{
   <header>
     <h1 class="logo">DAIZEN WORKS</h1>
     <p class="company">有限会社 大善硝子店</p>
-    <div class="accent" aria-hidden="true"></div>
   </header>
   <nav class="app-grid" aria-label="現場支援アプリ">
     <a class="app" href="https://milfoil0712-tech.github.io/mirror-calculator/" aria-label="鏡割付を開く">
@@ -152,8 +189,13 @@ footer{
       <img class="app-image" src="https://milfoil0712-tech.github.io/partition-glass/IMG_1297.png?v=20261218-3" alt="" width="1254" height="1254">
       <div class="app-label">パーテーション</div>
     </a>
+    <a class="app app-wide" href="https://milfoil0712-tech.github.io/smoke-wall/" aria-label="タレ壁割付を開く">
+      <img class="app-image" src="https://milfoil0712-tech.github.io/smoke-wall/9BBCAA32-7EF5-40B3-A6AB-622763607602.png?v=20261218" alt="" width="1254" height="1254">
+      <div class="app-label">タレ壁割付</div>
+    </a>
   </nav>
   <footer>© DAIZEN GLASS</footer>
 </main>
 </body>
 </html>
+
